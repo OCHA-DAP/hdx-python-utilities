@@ -529,10 +529,10 @@ def get_matching_then_nonmatching_text(
                 output.append(text_2)
                 pos += len(text_2)
                 text_2 = None
-        if text_1 and pos_1 == combined_len:
+        if text_1:
             add_separator_if_needed(output)
             output.append(text_1)
-        if text_2 and pos_2 == combined_len:
+        if text_2:
             add_separator_if_needed(output)
             output.append(text_2)
         a = "".join(output)
