@@ -309,6 +309,17 @@ class TestLoader:
                 ["7", "8", "9", "c"],
             ]
 
+    @pytest.mark.parametrize("headers", [1, 2])
+    def test_save_iterable_selects_header_columns(self, tmp_path, headers):
+        filepath = tmp_path / "selected.csv"
+        rows = [["area", "year", "count"], ["A", "2026", "7"]]
+        if headers == 2:
+            rows.insert(0, ["Report"])
+
+        save_iterable(filepath, rows, headers=headers, columns=[3, 1])
+
+        assert read_list_from_csv(filepath) == [["count", "area"], ["7", "A"]]
+
     def test_save_iterable_dicts(self):
         with temp_dir(
             "TestSaveIterable",

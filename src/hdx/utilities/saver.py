@@ -222,6 +222,8 @@ def save_iterable(
             headers = row
             for i in range(headers_rowno - 1):
                 headers = next(rows)
+            if columns:
+                headers = [headers[column - 1] for column in columns]
         else:
             headers_rowno = None
         has_header = False
