@@ -116,6 +116,8 @@ def remove_string(
 
     """
     index = string.find(toremove)
+    if index == -1:
+        return string
     newstring = string[:index].strip()
     newstring = remove_end_characters(
         newstring, characters_to_remove=end_characters_to_remove
