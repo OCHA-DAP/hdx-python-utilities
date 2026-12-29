@@ -74,6 +74,8 @@ class TestText:
             )
             == "lala,() "
         )
+        assert remove_string("lala, 01/02/2020 ", "missing") == "lala, 01/02/2020 "
+        assert remove_string("hello", "x") == "hello"
 
     def test_get_words_in_sentence(self):
         result = get_words_in_sentence("Korea (Democratic People's Republic of)")
